@@ -1,0 +1,49 @@
+<ion-content [fullscreen]="true" class="page-bg">
+  <div class="page-wrap">
+    <h1 class="brand-title">Appoyo</h1>
+
+    <div class="card">
+      <h2 class="card-title">Historial de ánimo</h2>
+      <p class="card-text">
+        Tus registros se guardan solo en este dispositivo.
+      </p>
+
+      @if (history.length === 0) {
+        <div class="empty-box">
+          Aún no hay registros. Empieza seleccionando cómo te sientes hoy.
+        </div>
+      } @else {
+        <div class="history-box">
+          @for (entry of history; track entry.id) {
+            <div class="history-item">
+              <div class="history-label">{{ entry.label }}</div>
+              <div class="history-date">
+                {{ entry.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+              </div>
+              <div class="history-message">{{ entry.message }}</div>
+            </div>
+          }
+        </div>
+      }
+
+      <div class="btn-row">
+        <ion-button class="appoyo-btn" expand="block" (click)="registerMood()">
+          Registrar ánimo
+        </ion-button>
+        <ion-button class="appoyo-btn" expand="block" (click)="backToSections()">
+          Volver a Menú
+        </ion-button>
+      </div>
+
+      @if (history.length > 0) {
+        <ion-button
+          class="appoyo-btn-outline"
+          expand="block"
+          (click)="clearHistory()"
+        >
+          Borrar historial
+        </ion-button>
+      }
+    </div>
+  </div>
+</ion-content>

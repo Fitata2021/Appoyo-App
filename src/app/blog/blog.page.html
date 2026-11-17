@@ -1,0 +1,19 @@
+<ion-content [fullscreen]="true" class="page-bg">
+  <div class="page-wrap">
+    <h1 class="brand-title">Appoyo</h1>
+
+    <div class="card">
+      <h2 class="card-title">Historias de superación</h2>
+
+      <div class="testimonials-box">
+        @for (testimonial of testimonials; track $index) {
+          <div class="testimonial">{{ testimonial }}</div>
+        }
+      </div>
+
+      <ion-button class="appoyo-btn" expand="block" (click)="backToSections()">
+        Volver a Menú
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

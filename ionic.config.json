@@ -1,0 +1,7 @@
+{
+  "name": "Appoyo",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

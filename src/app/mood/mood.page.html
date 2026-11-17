@@ -1,0 +1,39 @@
+<ion-content [fullscreen]="true" class="page-bg">
+  <div class="page-wrap">
+    <h1 class="brand-title">Appoyo</h1>
+
+    <div class="card">
+      <h2 class="card-title">¿Cómo te sientes hoy?</h2>
+      <p class="card-text">
+        Registra tu estado de ánimo. Se guardará en el historial de este
+        dispositivo.
+      </p>
+
+      <ion-select
+        class="mood-select field-box"
+        placeholder="Selecciona tu estado"
+        interface="popover"
+        [(ngModel)]="selectedMood"
+        toggleIcon="chevron-down"
+      >
+        <ion-select-option value="feliz">Feliz 🙂</ion-select-option>
+        <ion-select-option value="triste">Triste 😢</ion-select-option>
+        <ion-select-option value="ansioso">Ansioso 😰</ion-select-option>
+        <ion-select-option value="muymal">Muy mal 😔</ion-select-option>
+      </ion-select>
+
+      <div class="btn-row">
+        <ion-button class="appoyo-btn" expand="block" (click)="submitMood()">
+          Enviar
+        </ion-button>
+        <ion-button class="appoyo-btn" expand="block" (click)="goHome()">
+          Volver
+        </ion-button>
+      </div>
+
+      <ion-button class="appoyo-btn-outline" expand="block" (click)="goHistory()">
+        Ver historial
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

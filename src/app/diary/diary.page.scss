@@ -1,0 +1,18 @@
+.diary {
+  font-family: 'Nunito', sans-serif;
+}
+
+.diary-area {
+  min-height: 160px;
+  margin-bottom: 12px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  color: var(--appoyo-text);
+}
+
+.saved {
+  color: var(--appoyo-dark);
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}

@@ -1,0 +1,20 @@
+.testimonials-box {
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 6px;
+  margin: 8px 0 16px;
+  text-align: left;
+}
+
+.testimonial {
+  background-color: #f8fffb;
+  border: 1.5px solid #111827;
+  padding: 12px;
+  border-radius: 12px;
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  color: var(--appoyo-text);
+  line-height: 1.45;
+}

@@ -1,0 +1,33 @@
+<ion-content [fullscreen]="true" class="page-bg">
+  <div class="page-wrap">
+    <h1 class="brand-title">Appoyo</h1>
+
+    <div class="card diary">
+      <h2 class="card-title">Mi diario emocional</h2>
+      <p class="card-text">
+        Este espacio es solo para ti. Escribir ayuda a sanar.
+      </p>
+
+      <ion-textarea
+        class="field-box diary-area"
+        [(ngModel)]="diaryText"
+        placeholder="Hoy quiero expresar..."
+        auto-grow="true"
+        rows="8"
+      ></ion-textarea>
+
+      @if (savedMessage) {
+        <p class="saved">{{ savedMessage }}</p>
+      }
+
+      <div class="btn-row">
+        <ion-button class="appoyo-btn" expand="block" (click)="saveDiary()">
+          Guardar reflexión
+        </ion-button>
+        <ion-button class="appoyo-btn" expand="block" (click)="backToSections()">
+          Volver a Menú
+        </ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

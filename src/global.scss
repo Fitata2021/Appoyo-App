@@ -1,0 +1,138 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Keep Appoyo in the calm light-green palette from the mockups. */
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+
+.page-bg {
+  --background: var(--appoyo-bg, #e8f5e9);
+}
+
+.page-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 28px 16px 40px;
+  box-sizing: border-box;
+}
+
+.brand-title {
+  color: var(--appoyo-dark, #3d6d56);
+  font-size: 36px;
+  font-weight: 900;
+  text-align: center;
+  margin: 0 0 22px;
+  letter-spacing: -0.02em;
+}
+
+.card {
+  background-color: var(--appoyo-card, #81b89c);
+  padding: 24px 18px 20px;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(45, 90, 71, 0.12);
+}
+
+.card-title {
+  color: var(--appoyo-dark, #3d6d56);
+  font-size: 23px;
+  font-weight: 900;
+  margin: 0 0 10px;
+}
+
+.card-text {
+  color: var(--appoyo-text, #2f5a47);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 16px;
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.appoyo-btn {
+  --background: var(--appoyo-button, #457b62);
+  --background-activated: var(--appoyo-dark, #3d6d56);
+  --background-hover: var(--appoyo-dark, #3d6d56);
+  --border-radius: 12px;
+  --box-shadow: none;
+  --color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  margin: 0;
+  text-transform: none;
+  height: 44px;
+  font-size: 15px;
+}
+
+.appoyo-btn-outline {
+  --background: #eef8f1;
+  --background-activated: #dff0e6;
+  --background-hover: #dff0e6;
+  --border-color: var(--appoyo-dark, #3d6d56);
+  --border-style: solid;
+  --border-width: 2px;
+  --border-radius: 12px;
+  --box-shadow: none;
+  --color: var(--appoyo-dark, #3d6d56);
+  font-weight: 800;
+  margin: 8px 0 0;
+  text-transform: none;
+  height: 44px;
+  font-size: 15px;
+}
+
+.field-box {
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid #111827;
+  border-radius: 12px;
+  margin: 8px 0 14px;
+  --background: #fff;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --highlight-color-focused: var(--appoyo-dark);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .brand-title {
+    font-size: 32px;
+  }
+}
