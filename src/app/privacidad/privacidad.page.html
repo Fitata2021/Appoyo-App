@@ -1,0 +1,41 @@
+<ion-content [fullscreen]="true" class="page-bg">
+  <div class="page-wrap">
+    <h1 class="brand-title">Appoyo</h1>
+
+    <div class="card">
+      <h2 class="card-title">Privacidad y consentimiento</h2>
+      <p class="card-text">
+        Antes de guardar información, necesitamos tu consentimiento.
+      </p>
+
+      <div class="info-box">
+        <p>
+          <strong>Qué se guarda:</strong> estado de ánimo, historial local y
+          reflexiones del diario.
+        </p>
+        <p>
+          <strong>Dónde:</strong> solo en este dispositivo. No se envía a un servidor.
+        </p>
+        <p>
+          <strong>Alcance:</strong> Appoyo orienta y acompaña; no diagnostica ni
+          garantiza atención clínica 24/7.
+        </p>
+      </div>
+
+      @if (yaAcepto()) {
+        <p class="saved">Ya aceptaste el consentimiento en este dispositivo.</p>
+        <ion-button class="appoyo-btn" expand="block" (click)="acceptConsent()">
+          Continuar
+        </ion-button>
+      } @else {
+        <ion-button class="appoyo-btn" expand="block" (click)="acceptConsent()">
+          Acepto y continuar
+        </ion-button>
+      }
+
+      <ion-button class="appoyo-btn-outline" expand="block" (click)="goBack()">
+        Volver al inicio
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

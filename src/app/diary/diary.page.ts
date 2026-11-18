@@ -1,7 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { IonButton, IonContent, IonTextarea } from '@ionic/angular';
+import {
+  AlertController,
+  IonButton,
+  IonContent,
+  IonTextarea,
+} from '@ionic/angular';
 
 import { AppoyoService } from '../services/appoyo.service';
 
@@ -12,20 +17,47 @@ import { AppoyoService } from '../services/appoyo.service';
   imports: [FormsModule, IonContent, IonTextarea, IonButton],
 })
 export class DiaryPage implements OnInit {
+  private readonly router = inject(Router);
+  private readonly datos = inject(AppoyoService);
+  private readonly alertController = inject(AlertController);
+
   diaryText = '';
   savedMessage = '';
 
-  constructor(
-    private readonly router: Router,
-    private readonly appoyo: AppoyoService,
-  ) {}
-
   ngOnInit(): void {
-    this.diaryText = this.appoyo.getDiary();
+    this.diaryText = this.datos.diaryText();
   }
 
-  saveDiary(): void {
-    this.appoyo.saveDiary(this.diaryText);
+  async saveDiary(): Promise<void> {
+    const text = this.diaryText.trim();
+    if (!text) {
+      const alert = await this.alertController.create({
+        header: 'Validación',
+        message: 'Escribe una reflexión antes de guardar.',
+        buttons: ['OK'],
+      });
+      await alert.present();
+      return;
+    }
+
+    const saved = await this.datos.saveDiary(text);
+    if (!saved) {
+      const alert = await this.alertController.create({
+        header: 'Consentimiento requerido',
+        message: 'Acepta la privacidad para guardar datos en este dispositivo.',
+        buttons: [
+          {
+            text: 'Ir a privacidad',
+            handler: () => {
+              void this.router.navigateByUrl('/privacidad');
+            },
+          },
+        ],
+      });
+      await alert.present();
+      return;
+    }
+
     this.savedMessage = 'Reflexión guardada con éxito 💚';
   }
 

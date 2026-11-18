@@ -7,6 +7,11 @@ export const routes: Routes = [
       import('./welcome/welcome.page').then((m) => m.WelcomePage),
   },
   {
+    path: 'privacidad',
+    loadComponent: () =>
+      import('./privacidad/privacidad.page').then((m) => m.PrivacidadPage),
+  },
+  {
     path: 'mood',
     loadComponent: () => import('./mood/mood.page').then((m) => m.MoodPage),
   },
@@ -31,6 +36,10 @@ export const routes: Routes = [
     path: 'history',
     loadComponent: () =>
       import('./history/history.page').then((m) => m.HistoryPage),
+  },
+  {
+    path: 'ayuda',
+    loadComponent: () => import('./ayuda/ayuda.page').then((m) => m.AyudaPage),
   },
   {
     path: '',

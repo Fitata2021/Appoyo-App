@@ -4,7 +4,7 @@
 
     <div class="card">
       <h2 class="card-title">Estamos contigo</h2>
-      <p class="card-text">{{ supportMessage }}</p>
+      <p class="card-text">{{ datos.supportMessage() }}</p>
 
       <ion-grid class="menu-grid">
         <ion-row>
@@ -21,25 +21,21 @@
         </ion-row>
         <ion-row>
           <ion-col size="6">
-            <ion-button class="appoyo-btn menu-btn" expand="block" (click)="showHistory()">
-              Historial
-            </ion-button>
-          </ion-col>
-          <ion-col size="6">
             <ion-button class="appoyo-btn menu-btn" expand="block" (click)="showBlog()">
               Historias
             </ion-button>
           </ion-col>
-        </ion-row>
-        <ion-row>
-          <ion-col size="12">
-            <ion-button class="appoyo-btn menu-btn" expand="block" (click)="contactHelp()">
-              Ayuda Inmediata
+          <ion-col size="6">
+            <ion-button class="appoyo-btn menu-btn" expand="block" (click)="showHelp()">
+              Ayuda inmediata
             </ion-button>
           </ion-col>
         </ion-row>
       </ion-grid>
 
+      <ion-button class="appoyo-btn-outline" expand="block" (click)="showHistory()">
+        Historial de ánimo
+      </ion-button>
       <ion-button class="appoyo-btn-outline" expand="block" (click)="goHome()">
         Inicio
       </ion-button>

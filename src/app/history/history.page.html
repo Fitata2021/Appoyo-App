@@ -5,16 +5,17 @@
     <div class="card">
       <h2 class="card-title">Historial de ánimo</h2>
       <p class="card-text">
-        Tus registros se guardan solo en este dispositivo.
+        Tus registros se guardan solo en este dispositivo con Capacitor
+        Preferences.
       </p>
 
-      @if (history.length === 0) {
+      @if (datos.moodHistory().length === 0) {
         <div class="empty-box">
           Aún no hay registros. Empieza seleccionando cómo te sientes hoy.
         </div>
       } @else {
         <div class="history-box">
-          @for (entry of history; track entry.id) {
+          @for (entry of datos.moodHistory(); track entry.id) {
             <div class="history-item">
               <div class="history-label">{{ entry.label }}</div>
               <div class="history-date">
@@ -35,7 +36,7 @@
         </ion-button>
       </div>
 
-      @if (history.length > 0) {
+      @if (datos.moodHistory().length > 0) {
         <ion-button
           class="appoyo-btn-outline"
           expand="block"

@@ -1,0 +1,27 @@
+.info-box {
+  background: #fff;
+  border: 1.5px solid #111827;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: left;
+  margin: 0 0 16px;
+}
+
+.info-box p {
+  color: var(--appoyo-text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+
+.info-box p:last-child {
+  margin-bottom: 0;
+}
+
+.saved {
+  color: var(--appoyo-dark);
+  font-size: 13px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}

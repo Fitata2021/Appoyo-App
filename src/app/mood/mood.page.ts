@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -8,42 +8,55 @@ import {
   IonSelect,
   IonSelectOption,
 } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { chevronDown } from 'ionicons/icons';
 
 import { AppoyoService, type MoodKey } from '../services/appoyo.service';
+
+addIcons({ chevronDown });
 
 @Component({
   selector: 'app-mood',
   templateUrl: './mood.page.html',
   styleUrls: ['./mood.page.scss'],
-  imports: [
-    FormsModule,
-    IonContent,
-    IonSelect,
-    IonSelectOption,
-    IonButton,
-  ],
+  imports: [FormsModule, IonContent, IonSelect, IonSelectOption, IonButton],
 })
 export class MoodPage {
-  selectedMood: MoodKey | '' = '';
+  private readonly router = inject(Router);
+  private readonly datos = inject(AppoyoService);
+  private readonly alertController = inject(AlertController);
 
-  constructor(
-    private readonly router: Router,
-    private readonly appoyo: AppoyoService,
-    private readonly alertController: AlertController,
-  ) {}
+  selectedMood: MoodKey | '' = '';
 
   async submitMood(): Promise<void> {
     if (!this.selectedMood) {
       const alert = await this.alertController.create({
-        header: 'Atención',
-        message: 'Selecciona una opción',
+        header: 'Validación',
+        message: 'Selecciona cómo te sientes hoy para continuar.',
         buttons: ['OK'],
       });
       await alert.present();
       return;
     }
 
-    this.appoyo.setMood(this.selectedMood);
+    if (!this.datos.hasConsent()) {
+      const alert = await this.alertController.create({
+        header: 'Consentimiento requerido',
+        message: 'Antes de guardar tu estado, acepta la privacidad.',
+        buttons: [
+          {
+            text: 'Ir a privacidad',
+            handler: () => {
+              void this.router.navigateByUrl('/privacidad');
+            },
+          },
+        ],
+      });
+      await alert.present();
+      return;
+    }
+
+    await this.datos.setMood(this.selectedMood);
     void this.router.navigateByUrl('/support');
   }
 

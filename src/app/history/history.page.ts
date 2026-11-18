@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   AlertController,
@@ -7,10 +7,7 @@ import {
   IonContent,
 } from '@ionic/angular';
 
-import {
-  AppoyoService,
-  type MoodEntry,
-} from '../services/appoyo.service';
+import { AppoyoService } from '../services/appoyo.service';
 
 @Component({
   selector: 'app-history',
@@ -18,26 +15,10 @@ import {
   styleUrls: ['./history.page.scss'],
   imports: [DatePipe, IonContent, IonButton],
 })
-export class HistoryPage implements OnInit {
-  history: MoodEntry[] = [];
-
-  constructor(
-    private readonly router: Router,
-    private readonly appoyo: AppoyoService,
-    private readonly alertController: AlertController,
-  ) {}
-
-  ngOnInit(): void {
-    this.refresh();
-  }
-
-  ionViewWillEnter(): void {
-    this.refresh();
-  }
-
-  refresh(): void {
-    this.history = this.appoyo.getMoodHistory();
-  }
+export class HistoryPage {
+  private readonly router = inject(Router);
+  private readonly alertController = inject(AlertController);
+  readonly datos = inject(AppoyoService);
 
   async clearHistory(): Promise<void> {
     const alert = await this.alertController.create({
@@ -49,8 +30,7 @@ export class HistoryPage implements OnInit {
           text: 'Borrar',
           role: 'destructive',
           handler: () => {
-            this.appoyo.clearMoodHistory();
-            this.refresh();
+            void this.datos.clearMoodHistory();
           },
         },
       ],

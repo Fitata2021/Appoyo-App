@@ -1,7 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { IonButton, IonContent, IonInput } from '@ionic/angular';
+import {
+  AlertController,
+  IonButton,
+  IonContent,
+  IonInput,
+} from '@ionic/angular';
 
 interface ChatMessage {
   role: 'bot' | 'user';
@@ -15,11 +20,14 @@ interface ChatMessage {
   imports: [FormsModule, IonContent, IonInput, IonButton],
 })
 export class ChatPage {
+  private readonly router = inject(Router);
+  private readonly alertController = inject(AlertController);
+
   userMessage = '';
   messages: ChatMessage[] = [
     {
       role: 'bot',
-      text: 'Estoy aquí para escucharte. Puedes expresarte con confianza. (Chat simulado)',
+      text: 'Estoy aquí para escucharte. Este chat es una simulación de acompañamiento y no reemplaza ayuda profesional.',
     },
   ];
 
@@ -27,14 +35,18 @@ export class ChatPage {
     'Gracias por confiar. Estoy contigo.',
     'Lo que sientes es válido. Tómate tu tiempo.',
     'Respira profundo. Este es un espacio seguro.',
-    'No estás solo. Puedes seguir escribiendo si lo necesitas.',
+    'Si sientes riesgo, usa Ayuda inmediata desde el menú.',
   ];
 
-  constructor(private readonly router: Router) {}
-
-  sendMessage(): void {
+  async sendMessage(): Promise<void> {
     const text = this.userMessage.trim();
     if (!text) {
+      const alert = await this.alertController.create({
+        header: 'Validación',
+        message: 'Escribe un mensaje antes de enviar.',
+        buttons: ['OK'],
+      });
+      await alert.present();
       return;
     }
 

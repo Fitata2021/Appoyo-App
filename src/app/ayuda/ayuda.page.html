@@ -1,0 +1,27 @@
+<ion-content [fullscreen]="true" class="page-bg">
+  <div class="page-wrap">
+    <h1 class="brand-title">Appoyo</h1>
+
+    <div class="card">
+      <h2 class="card-title">Ayuda inmediata</h2>
+      <p class="card-text">
+        Estas son rutas de orientación verificadas. Appoyo no garantiza
+        intervención profesional ni reemplaza servicios de emergencia.
+      </p>
+
+      <div class="help-list">
+        @for (contact of contacts; track contact.name) {
+          <div class="help-item">
+            <div class="help-name">{{ contact.name }}</div>
+            <div class="help-detail">{{ contact.detail }}</div>
+            <a class="help-link" [href]="contact.href">{{ contact.actionLabel }}</a>
+          </div>
+        }
+      </div>
+
+      <ion-button class="appoyo-btn" expand="block" (click)="backToSections()">
+        Volver a Menú
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
