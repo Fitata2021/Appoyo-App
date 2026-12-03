@@ -29,6 +29,13 @@ export const routes: Routes = [
     loadComponent: () => import('./diary/diary.page').then((m) => m.DiaryPage),
   },
   {
+    path: 'diary-history',
+    loadComponent: () =>
+      import('./diary-history/diary-history.page').then(
+        (m) => m.DiaryHistoryPage,
+      ),
+  },
+  {
     path: 'blog',
     loadComponent: () => import('./blog/blog.page').then((m) => m.BlogPage),
   },

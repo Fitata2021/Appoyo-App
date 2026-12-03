@@ -3,18 +3,38 @@
     <h1 class="brand-title">Appoyo</h1>
 
     <div class="card diary">
-      <h2 class="card-title">Mi diario emocional</h2>
+      <div class="title-row">
+        <h2 class="card-title">Mi diario emocional</h2>
+        <button
+          type="button"
+          class="history-icon-btn"
+          aria-label="Ver historial de reflexiones"
+          (click)="goHistory()"
+        >
+          <ion-icon name="time-outline"></ion-icon>
+        </button>
+      </div>
+
       <p class="card-text">
         Este espacio es solo para ti. Escribir ayuda a sanar.
       </p>
 
       <ion-textarea
         class="field-box diary-area"
-        [(ngModel)]="diaryText"
+        [ngModel]="diaryText"
+        (ionInput)="onDiaryInput($event)"
         placeholder="Hoy quiero expresar..."
         auto-grow="true"
         rows="8"
+        [maxlength]="maxChars"
       ></ion-textarea>
+
+      <div class="meta-row">
+        <span class="char-count">{{ charCount }}/{{ maxChars }}</span>
+        <button type="button" class="link-history" (click)="goHistory()">
+          Ver historial
+        </button>
+      </div>
 
       @if (savedMessage) {
         <p class="saved">{{ savedMessage }}</p>

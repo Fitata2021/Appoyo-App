@@ -1,36 +1,52 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
   AlertController,
   IonButton,
   IonContent,
+  IonIcon,
   IonTextarea,
 } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { timeOutline } from 'ionicons/icons';
 
-import { AppoyoService } from '../services/appoyo.service';
+import {
+  AppoyoService,
+  DIARY_MAX_CHARS,
+} from '../services/appoyo.service';
+
+addIcons({ timeOutline });
 
 @Component({
   selector: 'app-diary',
   templateUrl: './diary.page.html',
   styleUrls: ['./diary.page.scss'],
-  imports: [FormsModule, IonContent, IonTextarea, IonButton],
+  imports: [FormsModule, IonContent, IonTextarea, IonButton, IonIcon],
 })
-export class DiaryPage implements OnInit {
+export class DiaryPage {
   private readonly router = inject(Router);
   private readonly datos = inject(AppoyoService);
   private readonly alertController = inject(AlertController);
 
+  readonly maxChars = DIARY_MAX_CHARS;
   diaryText = '';
   savedMessage = '';
 
-  ngOnInit(): void {
-    this.diaryText = this.datos.diaryText();
+  get charCount(): number {
+    return this.diaryText.length;
+  }
+
+  onDiaryInput(event: CustomEvent): void {
+    const value = String(event.detail?.value ?? '');
+    this.diaryText = value.slice(0, this.maxChars);
+    this.savedMessage = '';
   }
 
   async saveDiary(): Promise<void> {
-    const text = this.diaryText.trim();
-    if (!text) {
+    const result = await this.datos.saveDiaryEntry(this.diaryText);
+
+    if (result === 'empty') {
       const alert = await this.alertController.create({
         header: 'Validación',
         message: 'Escribe una reflexión antes de guardar.',
@@ -40,8 +56,17 @@ export class DiaryPage implements OnInit {
       return;
     }
 
-    const saved = await this.datos.saveDiary(text);
-    if (!saved) {
+    if (result === 'too-long') {
+      const alert = await this.alertController.create({
+        header: 'Límite de caracteres',
+        message: `Cada reflexión puede tener máximo ${this.maxChars} caracteres.`,
+        buttons: ['OK'],
+      });
+      await alert.present();
+      return;
+    }
+
+    if (result === 'no-consent') {
       const alert = await this.alertController.create({
         header: 'Consentimiento requerido',
         message: 'Acepta la privacidad para guardar datos en este dispositivo.',
@@ -58,7 +83,12 @@ export class DiaryPage implements OnInit {
       return;
     }
 
-    this.savedMessage = 'Reflexión guardada con éxito 💚';
+    this.diaryText = '';
+    this.savedMessage = 'Reflexión guardada en tu historial 💚';
+  }
+
+  goHistory(): void {
+    void this.router.navigateByUrl('/diary-history');
   }
 
   backToSections(): void {

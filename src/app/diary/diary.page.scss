@@ -2,12 +2,70 @@
   font-family: 'Nunito', sans-serif;
 }
 
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.title-row .card-title {
+  margin: 0;
+}
+
+.history-icon-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--appoyo-dark);
+  border-radius: 50%;
+  background: #eef8f1;
+  color: var(--appoyo-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.history-icon-btn ion-icon {
+  font-size: 22px;
+}
+
 .diary-area {
   min-height: 160px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   --padding-top: 12px;
   --padding-bottom: 12px;
   color: var(--appoyo-text);
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 12px;
+}
+
+.char-count {
+  color: var(--appoyo-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.link-history {
+  border: none;
+  background: transparent;
+  color: var(--appoyo-dark);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
 }
 
 .saved {
